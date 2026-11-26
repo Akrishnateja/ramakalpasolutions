@@ -131,6 +131,7 @@ export async function POST(request: Request) {
 
   const limit = rateLimit(ip, Date.now());
   if (!limit.ok) {
+    if (isForm) return respond(isForm, request, 429, {});
     return Response.json(
       { ok: false, error: "Too many submissions. Please call or WhatsApp us instead." },
       { status: 429, headers: { "Retry-After": String(limit.retryAfter) } },
